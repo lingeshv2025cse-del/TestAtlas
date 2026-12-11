@@ -52,16 +52,9 @@ let userModel=mongoose.model("users",userSchema)
 
 app.post("/register",(req,res)=>
 {
-    
-    let body=req.body;
-    userModel.create(body)
-    .then(()=>
-    {
-        console.log("user registered");
-    })
-    .catch((err)=>{
-        console.log(err);
-    })
+    userModel.create(req.body)
+  .then((user) => res.status(201).json(user))
+  .catch((err) => res.status(400).json({ error: err.message }));
 })
 
 app.get("/user",(req,res)=>
